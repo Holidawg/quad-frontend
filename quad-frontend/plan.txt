@@ -1,0 +1,7 @@
+Plan
+
+Interactive components:
+- Favorite and add to wishlist (wishlist count increases)
+- Add to bag (bag count increases, w a 1 put onto it)
+- Filter between images
+- Send a fake message to the seller
