@@ -92,6 +92,14 @@ function ProductPage(){
   )
 }
 
+function Disclaimer(){
+  return(
+    <section className="disclaimer">
+      <p>Disclaimer: this is a demo and not connected to any backend yet. Searching is unavailable.</p>
+    </section>
+  )
+}
+
 
 
 function App(){ // the app, like main, it manages the state of the app
@@ -100,6 +108,7 @@ function App(){ // the app, like main, it manages the state of the app
       <NavBar/>
       <Breadcrumbs/>
       <ProductPage/>
+      <Disclaimer/>
     </>
   )
 }
