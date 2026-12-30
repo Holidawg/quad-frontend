@@ -8,19 +8,40 @@ import topMeasure from './assets/pictures/top-measure.png'
 // parts of the app (child components)
 
 // NAVIGATION BAR
+
+function SearchBar(){
+  return(
+    <form className="search-bar">
+      <input type="search" placeholder="Search for anything..." />
+
+      <button type ="submit">Search</button>
+    </form>
+  )
+}
+
 function NavBar() {
   return (
     <header className="navigation">
       <h1 className="logo">Quad</h1>
+
+      <SearchBar/>
+      
+      <div class = "nav-icons"> 
+          <p> Favorites </p>
+          <p> Bag </p>
+        </div>
     </header>
+
+
   )
 }
+
 
 // breadcrumbs, show the navigations
 function Breadcrumbs(){
   return(
     <nav className="breadcrumbs">
-      <a href="#">Home</a> &gt; <a href="#">Clothing</a> &gt; <a href="#">Tops</a> &gt; <span>Brandy Melville Amara Top</span>
+      <p>Home / Clothing / Tops / Brandy Melville Amara Top</p>
     </nav>
   )
 }
@@ -30,9 +51,14 @@ function Breadcrumbs(){
 function ImageGallery(){
   return(
     <section className="image-gallery">
-      <img src={topMain} alt="Brandy Melville Amara Top"/>
-      <img src={topZoom} alt="Brandy Melville Amara Top"/>
-      <img src={topMeasure} alt="Brandy Melville Amara Top"/>
+      <div className="preview-images">
+        <img src={topMain} alt="Brandy Melville Amara Top main"/>
+        <img src={topZoom} alt="Brandy Melville Amara Top zoom"/>
+        <img src={topMeasure} alt="Brandy Melville Amara Top measured"/>
+      </div>
+      <img className="main-image" src={topMain} alt="Brandy Melville Amara Top"/>
+      
+      
     </section>
   )
 }
@@ -43,19 +69,12 @@ function ImageGallery(){
 function SellerInfo(){
   return(
     <section className="seller-info">
-      <p>Emilie Holiday</p>
-      <p>Location: Evanston, IL</p>
+      <div className="user-details">
+        <span className="profile-icon">👤</span>
+        <p>Emilie Holiday</p>
+      </div>
+     
       <p>Rating: 4.8/5</p>
-    </section>
-  )
-}
-
-// purchase actions: add to bag, inquire
-function PurchaseActions(){
-  return(
-    <section className="purchase-actions">
-      <button>Add to Bag</button>
-      <button>Chat with Seller</button>
     </section>
   )
 }
@@ -71,6 +90,18 @@ function ProductDetails() {
   )
 }
 
+// purchase actions: add to bag, inquire
+function PurchaseActions(){
+  return(
+    <section className="purchase-actions">
+      <button>Add to Bag</button>
+      <button>Message Seller</button>
+    </section>
+  )
+}
+
+
+
 // like button (do later)
 function LikeButton(){
   const [liked, setLiked] = useState(false)
@@ -85,9 +116,11 @@ function ProductPage(){
   return(
     <section className="product-page">
       <ImageGallery/>
-      <SellerInfo/>
-      <ProductDetails/>
-      <PurchaseActions/>
+      <div className="product-info">
+        <SellerInfo/>
+        <ProductDetails/>
+        <PurchaseActions/>
+      </div>
     </section>
   )
 }

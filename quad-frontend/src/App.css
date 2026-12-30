@@ -5,3 +5,150 @@
   gap: 32px;
   padding: 36px 3%
 }
+
+.logo{
+  color: var(--primary);
+  font-family: var(--heading); /* how */
+  font-weight: 500;
+}
+
+/* search */
+.search-bar{ /* this is a container for the search bar input and button */
+  flex: 1; /* take up all available space */
+  display: flex;
+  padding: 14px 20px;
+  border: 1px solid var(--border);
+  border-radius: 30px
+}
+
+.search-bar input{
+  flex: 1;
+  border: none;
+  background: transparent;
+}
+
+.search-bar button{
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px
+}
+
+
+/* nav breadcrumbs */
+.breadcrumbs{
+  flex: 1;
+  text-align: left;
+  padding: 10px 3%;
+
+
+}
+
+/* whole product page */
+
+
+/*image container*/
+.image-gallery{
+  display: flex;
+  flex-direction: row; 
+  gap: 10px;
+  min-width: 0;
+}
+
+/* big image */
+.main-image{
+  flex: 1;
+  align-self: flex-start;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* additional images - left aligned below big image */
+/* preview image container */
+.preview-images{
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap:12px;
+}
+
+.preview-images img{
+  width: 120px; 
+  height: 120px;
+  object-fit: cover;
+  cursor: pointer; /* signify clickable */
+}
+
+.product-page {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr; /* 60-40 */
+    gap: 32px;
+    align-items: start;
+    padding: 20px 3%
+}
+
+/* seller info */
+.seller-info{
+  display: flex;
+  flex-direction: column;
+  gap: 10px
+}
+
+/* user details container */
+
+.user-details {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+
+/*productinfo container, contains the seller info and product details */
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/*productdetails container, contains the name, price, size */
+.product-details {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* buttons container */
+.purchase-actions{
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.purchase-actions button{ /* auto apply to buttons */
+  width: 100%;
+  padding: 16px 24px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* add to bag */
+.purchase-actions button:first-child {
+  background-color: var(--primary);
+  color: white;
+}
+
+/* dm seller */
+.purchase-actions button:last-child {
+  background-color: #eaeaea;
+  color: #222222;
+}
+
+.disclaimer {
+  text-align: center;
+  margin-top: 40px;
+}
+
+
+
+
