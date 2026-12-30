@@ -1,122 +1,188 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useState, useEffect } from 'react'
 import './App.css'
+import topMain from './assets/pictures/top-main.png'
+import topZoom from './assets/pictures/top-zoom.png'
+import topMeasure from './assets/pictures/top-measure.png'
+import heart from './assets/icons/heart.svg'
+import heartFilled from './assets/icons/heart-filled.svg'
+import bag from './assets/icons/bag.svg'
 
-function App() {
-  const [count, setCount] = useState(0)
 
+// uses CSS classes, React states, JSX, semantic HTML, JSX and JavaScript 
+// parts of the app (child components)
+
+// NAVIGATION BAR
+
+function SearchBar(){
+  return(
+    <form className="search-bar">
+      <input type="search" placeholder="Search for anything..." />
+
+      <button type ="submit">Search</button>
+    </form>
+  )
+}
+
+function NavBar({ bagCount }) {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <header className="navigation">
+      <h1 className="logo">Quad</h1>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+      <SearchBar/>
+      
+      <div className = "nav-icons"> 
+          <img src={heart} alt="favs"/>
+          <div className="bag-icon">
+            <img src={bag} alt="Bag"/>
+            {bagCount > 0 && <span>{bagCount}</span>}
+          </div>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+    </header>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+
+  )
+}
+
+
+// breadcrumbs, show the navigations
+function Breadcrumbs(){
+  return(
+    <nav className="breadcrumbs">
+      <p>Home / Clothing / Tops / Brandy Melville Amara Top</p>
+    </nav>
+  )
+}
+// Everything below this line is the product page, which is the main content of the app
+
+// image gallery, container for images
+function ImageGallery(){
+  return(
+    <section className="image-gallery">
+      <div className="preview-images">
+        <img src={topMain} alt="Brandy Melville Amara Top main"/>
+        <img src={topZoom} alt="Brandy Melville Amara Top zoom"/>
+        <img src={topMeasure} alt="Brandy Melville Amara Top measured"/>
+      </div>
+      <img className="main-image" src={topMain} alt="Brandy Melville Amara Top"/>
+      
+      
+    </section>
+  )
+}
+
+
+
+// sellerinfo
+function SellerInfo(){
+  return(
+    <section className="seller-info">
+      
+      <div className = "userheader">
+        <div className="user-details">
+          <span className="profile-icon">👤</span>
+          <p>Emilie Holiday</p>
+        </div>
+
+        <LikeButton/>
+      </div>
+     
+      <p>Rating: 4.8/5</p>
+    </section>
+  )
+}
+
+// Product Details
+function ProductDetails() {
+  return (
+    <section className="product-details">
+      <h1>Brandy Melville Amara Top</h1>
+      <h2>$25</h2>
+      <p>Size S | Excellent condition</p>
+    </section>
+  )
+}
+
+// purchase actions: add to bag, inquire
+function PurchaseActions({ onAddToBag }){
+  return(
+    <section className="purchase-actions">
+      <button onClick={onAddToBag}>Add to Bag</button>
+      <button>Message Seller</button>
+    </section>
+  )
+}
+
+
+
+// like button (do later)
+function LikeButton(){
+  const [liked, setLiked] = useState(false)
+  
+  function handleClick(){
+    setLiked(!liked)
+  }
+
+  return(
+    <button className="likeButton" onClick={handleClick}>
+      <img
+        src={liked ? heartFilled: heart}
+        alt={liked ? "Unlike": "Like"}
+      />
+
+
+
+    </button>
+  )
+}
+
+// product page, container for product card
+function ProductPage({ onAddToBag }){
+  return(
+    <section className="product-page">
+      <ImageGallery/>
+      <div className="product-info">
+        <SellerInfo/>
+        <ProductDetails/>
+        <PurchaseActions onAddToBag={onAddToBag}/>
+      </div>
+    </section>
+  )
+}
+
+function Disclaimer(){
+  return(
+    <section className="disclaimer">
+      <p>Disclaimer: this is a demo and not connected to any backend yet. Searching is unavailable.</p>
+    </section>
+  )
+}
+
+
+
+function App(){ // the app, like main, it manages the state of the app
+  
+  // start with the saved count, or zero on the first visit.
+  const [bagCount, setBagCount] = useState(() => {
+    return Number(localStorage.getItem("bagCount")) || 0
+  })
+
+  function handleAddToBag(){
+    setBagCount(bagCount + 1)
+  }
+
+  // save the count whenever it changes.
+  useEffect(() => {
+    localStorage.setItem("bagCount", bagCount)
+  }, [bagCount])
+
+  return(
+    <> {/* react fragment , also we are in jsx now */}
+      <NavBar bagCount={bagCount}/>
+      <Breadcrumbs/>
+      <ProductPage onAddToBag={handleAddToBag}/>
+      <Disclaimer/>
     </>
   )
 }
 
-export default App
+export default App // export the app so that it can be imported in main.jsx
