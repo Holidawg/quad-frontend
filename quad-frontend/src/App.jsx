@@ -3,6 +3,10 @@ import './App.css'
 import topMain from './assets/pictures/top-main.png'
 import topZoom from './assets/pictures/top-zoom.png'
 import topMeasure from './assets/pictures/top-measure.png'
+import heart from './assets/icons/heart.svg'
+import heartFilled from './assets/icons/heart-filled.svg'
+import bag from './assets/icons/bag.svg'
+
 
 // uses CSS classes, React states, JSX, semantic HTML, JSX and JavaScript 
 // parts of the app (child components)
@@ -26,9 +30,9 @@ function NavBar() {
 
       <SearchBar/>
       
-      <div class = "nav-icons"> 
-          <p> Favorites </p>
-          <p> Bag </p>
+      <div className = "nav-icons"> 
+          <img src={heart} alt="favs"/>
+          <img src={bag} alt="Bag"/>
         </div>
     </header>
 
@@ -69,9 +73,14 @@ function ImageGallery(){
 function SellerInfo(){
   return(
     <section className="seller-info">
-      <div className="user-details">
-        <span className="profile-icon">👤</span>
-        <p>Emilie Holiday</p>
+      
+      <div className = "userheader">
+        <div className="user-details">
+          <span className="profile-icon">👤</span>
+          <p>Emilie Holiday</p>
+        </div>
+
+        <LikeButton/>
       </div>
      
       <p>Rating: 4.8/5</p>
@@ -109,6 +118,18 @@ function LikeButton(){
   function handleClick(){
     setLiked(!liked)
   }
+
+  return(
+    <button className="likeButton" onClick={handleClick}>
+      <img
+        src={liked ? heartFilled: heart}
+        alt={liked ? "Unlike": "Like"}
+      />
+
+
+
+    </button>
+  )
 }
 
 // product page, container for product card

@@ -2,13 +2,25 @@
   display: flex;
   justify-content: space-between; /*justify content evenly along main axis starting from left to right */
   align-items: center;
-  gap: 32px;
+  gap: 24px;
   padding: 36px 3%
+}
+
+.nav-icons{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-icons img{
+  width: 24px;
+  cursor: pointer;
 }
 
 .logo{
   color: var(--primary);
-  font-family: var(--heading); /* how */
+  font-family: var(--heading); 
   font-weight: 500;
 }
 
@@ -93,7 +105,20 @@
   flex-direction: column;
   gap: 10px
 }
+.userheader{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  font-size: 20px;
+  font-weight: 600;
 
+}
+
+.likeButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
 /* user details container */
 
 .user-details {
