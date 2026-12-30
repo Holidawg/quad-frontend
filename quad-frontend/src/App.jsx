@@ -23,7 +23,7 @@ function SearchBar(){
   )
 }
 
-function NavBar() {
+function NavBar({ bagCount }) {
   return (
     <header className="navigation">
       <h1 className="logo">Quad</h1>
@@ -32,7 +32,10 @@ function NavBar() {
       
       <div className = "nav-icons"> 
           <img src={heart} alt="favs"/>
-          <img src={bag} alt="Bag"/>
+          <div className="bag-icon">
+            <img src={bag} alt="Bag"/>
+            {bagCount > 0 && <span>{bagCount}</span>}
+          </div>
         </div>
     </header>
 
@@ -100,10 +103,10 @@ function ProductDetails() {
 }
 
 // purchase actions: add to bag, inquire
-function PurchaseActions(){
+function PurchaseActions({ onAddToBag }){
   return(
     <section className="purchase-actions">
-      <button>Add to Bag</button>
+      <button onClick={onAddToBag}>Add to Bag</button>
       <button>Message Seller</button>
     </section>
   )
@@ -133,14 +136,14 @@ function LikeButton(){
 }
 
 // product page, container for product card
-function ProductPage(){
+function ProductPage({ onAddToBag }){
   return(
     <section className="product-page">
       <ImageGallery/>
       <div className="product-info">
         <SellerInfo/>
         <ProductDetails/>
-        <PurchaseActions/>
+        <PurchaseActions onAddToBag={onAddToBag}/>
       </div>
     </section>
   )
@@ -157,11 +160,26 @@ function Disclaimer(){
 
 
 function App(){ // the app, like main, it manages the state of the app
+  
+  // start with the saved count, or zero on the first visit.
+  const [bagCount, setBagCount] = useState(() => {
+    return Number(localStorage.getItem("bagCount")) || 0
+  })
+
+  function handleAddToBag(){
+    setBagCount(bagCount + 1)
+  }
+
+  // save the count whenever it changes.
+  useEffect(() => {
+    localStorage.setItem("bagCount", bagCount)
+  }, [bagCount])
+
   return(
     <> {/* react fragment , also we are in jsx now */}
-      <NavBar/>
+      <NavBar bagCount={bagCount}/>
       <Breadcrumbs/>
-      <ProductPage/>
+      <ProductPage onAddToBag={handleAddToBag}/>
       <Disclaimer/>
     </>
   )

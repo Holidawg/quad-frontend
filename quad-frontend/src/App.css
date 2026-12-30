@@ -13,6 +13,23 @@
   gap: 24px;
 }
 
+.bag-icon {
+  position: relative;
+  display: flex;
+}
+
+.bag-icon span { /* i got help for this part. */
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: var(--primary);
+  color: white;
+  font-size: 12px;
+  min-width: 18px;
+  text-align: center;
+  border-radius: 12px;
+}
+
 .nav-icons img{
   width: 24px;
   cursor: pointer;
