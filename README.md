@@ -1,2 +1,8 @@
 # quad-frontend
-DISC HW3-8
+DISC App Frontend
+HW 3:
+Learning React
+UseState
+UseEffect
+Learning JSX 
+
