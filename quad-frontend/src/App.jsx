@@ -163,24 +163,43 @@ function Disclaimer(){
 
 /* NEW PAGE: SELLERS */
 function SellersPage(){
+  // state variables
 
   const [users, setUsers] = useState([]) // empty array meant to store all students
   const [loading, setLoading] = useState(true) // boolean to track whether the request is running
   const [error, setError] = useState(("")) // store a message if something fails
 
+  // fetch users from API
   useEffect(() => { //??????
     getAllUsers()
     .then(setUsers)
     .catch(() => setError("Unable to load sellers"))
     .finally(() => setLoading(false))
   }, [])
+  // handle loading and errors
+  if (loading)
+  {
+    return <p>Loading sellers...</p>
+  }
 
+  if (error){
+    return <p>{error}</p>
+  }
+
+  if (users.length ==0){
+    return <p>No sellers at the moment.</p>
+  }
   return(
     <main>
       <h1>Sellers</h1>
-      <p> Number of users: {users.length} </p>
-
       
+      <section className="sellers-grid">
+        {users.map(user => (
+          <SellerCard key = {user.id} user={user}/>
+
+        ))}
+
+      </section>
     </main>
   )
 }
@@ -191,6 +210,10 @@ function SellerCard({user}){
       <h2>
         {user.firstName} {user.lastName}
       </h2>
+
+      <p> {user.major} </p>
+      <p> Class of {user.graduationYear} </p>
+      <p> {user.bio}</p>
     </article>
   )
 }
