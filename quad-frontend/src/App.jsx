@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Routes, Route, Link } from 'react-router-dom'
 import './App.css'
 import topMain from './assets/pictures/top-main.png'
 import topZoom from './assets/pictures/top-zoom.png'
@@ -26,9 +27,11 @@ function SearchBar(){
 function NavBar({ bagCount }) {
   return (
     <header className="navigation">
-      <h1 className="logo">Quad</h1>
+      <Link to="/" className="logo">Quad</Link>
 
       <SearchBar/>
+
+      <Link to="/sellers">Sellers</Link>
       
       <div className = "nav-icons"> 
           <img src={heart} alt="favs"/>
@@ -157,6 +160,15 @@ function Disclaimer(){
   )
 }
 
+/* NEW PAGE: SELLERS */
+function SellersPage(){
+  return(
+    <main>
+      <h1>Sellers</h1>
+    </main>
+  )
+}
+
 
 
 function App(){ // the app, like main, it manages the state of the app
@@ -178,10 +190,25 @@ function App(){ // the app, like main, it manages the state of the app
   return(
     <> {/* react fragment , also we are in jsx now */}
       <NavBar bagCount={bagCount}/>
-      <Breadcrumbs/>
-      <ProductPage onAddToBag={handleAddToBag}/>
-      <Disclaimer/>
-    </>
+
+      <Routes>
+        <Route 
+          path="/"
+          element={
+            <>
+              <Breadcrumbs/>
+              <ProductPage onAddToBag={handleAddToBag}/>
+              <Disclaimer/>
+            </>
+          }
+        />
+
+        <Route
+          path="/sellers"
+          element={<SellersPage/>}
+        />
+        </Routes>
+      </>
   )
 }
 
