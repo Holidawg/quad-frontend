@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Routes, Route, Link } from 'react-router-dom'
+import { getAllUsers } from './users'
 import './App.css'
 import topMain from './assets/pictures/top-main.png'
 import topZoom from './assets/pictures/top-zoom.png'
@@ -162,14 +163,37 @@ function Disclaimer(){
 
 /* NEW PAGE: SELLERS */
 function SellersPage(){
+
+  const [users, setUsers] = useState([]) // empty array meant to store all students
+  const [loading, setLoading] = useState(true) // boolean to track whether the request is running
+  const [error, setError] = useState(("")) // store a message if something fails
+
+  useEffect(() => { //??????
+    getAllUsers()
+    .then(setUsers)
+    .catch(() => setError("Unable to load sellers"))
+    .finally(() => setLoading(false))
+  }, [])
+
   return(
     <main>
       <h1>Sellers</h1>
+      <p> Number of users: {users.length} </p>
+
+      
     </main>
   )
 }
 
-
+function SellerCard({user}){
+  return(
+    <article className = "seller-card">
+      <h2>
+        {user.firstName} {user.lastName}
+      </h2>
+    </article>
+  )
+}
 
 function App(){ // the app, like main, it manages the state of the app
   
