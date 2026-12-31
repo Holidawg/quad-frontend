@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react'
+import { Routes, Route, Link } from 'react-router-dom'
+import { getAllUsers } from './users'
 import './App.css'
 import topMain from './assets/pictures/top-main.png'
 import topZoom from './assets/pictures/top-zoom.png'
@@ -26,9 +28,11 @@ function SearchBar(){
 function NavBar({ bagCount }) {
   return (
     <header className="navigation">
-      <h1 className="logo">Quad</h1>
+      <Link to="/" className="logo">Quad</Link>
 
       <SearchBar/>
+
+      <Link to="/sellers">Sellers</Link>
       
       <div className = "nav-icons"> 
           <img src={heart} alt="favs"/>
@@ -157,7 +161,62 @@ function Disclaimer(){
   )
 }
 
+/* NEW PAGE: SELLERS */
+function SellersPage(){
+  // state variables
 
+  const [users, setUsers] = useState([]) // empty array meant to store all students
+  const [loading, setLoading] = useState(true) // boolean to track whether the request is running
+  const [error, setError] = useState(("")) // store a message if something fails
+
+  // fetch users from API
+  useEffect(() => { //??????
+    getAllUsers()
+    .then(setUsers)
+    .catch(() => setError("Unable to load sellers"))
+    .finally(() => setLoading(false))
+  }, [])
+  // handle loading and errors
+  if (loading)
+  {
+    return <p>Loading sellers...</p>
+  }
+
+  if (error){
+    return <p>{error}</p>
+  }
+
+  if (users.length ==0){
+    return <p>No sellers at the moment.</p>
+  }
+  return(
+    <main>
+      <h1>Sellers</h1>
+      
+      <section className="sellers-grid">
+        {users.map(user => (
+          <SellerCard key = {user.id} user={user}/>
+
+        ))}
+
+      </section>
+    </main>
+  )
+}
+
+function SellerCard({user}){
+  return(
+    <article className = "seller-card">
+      <h2>
+        {user.firstName} {user.lastName}
+      </h2>
+
+      <p> {user.major} </p>
+      <p> Class of {user.graduationYear} </p>
+      <p> {user.bio}</p>
+    </article>
+  )
+}
 
 function App(){ // the app, like main, it manages the state of the app
   
@@ -178,10 +237,25 @@ function App(){ // the app, like main, it manages the state of the app
   return(
     <> {/* react fragment , also we are in jsx now */}
       <NavBar bagCount={bagCount}/>
-      <Breadcrumbs/>
-      <ProductPage onAddToBag={handleAddToBag}/>
-      <Disclaimer/>
-    </>
+
+      <Routes>
+        <Route 
+          path="/"
+          element={
+            <>
+              <Breadcrumbs/>
+              <ProductPage onAddToBag={handleAddToBag}/>
+              <Disclaimer/>
+            </>
+          }
+        />
+
+        <Route
+          path="/sellers"
+          element={<SellersPage/>}
+        />
+        </Routes>
+      </>
   )
 }
 
